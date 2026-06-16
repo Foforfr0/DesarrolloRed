@@ -1,0 +1,322 @@
+openapi: 3.0.0
+info:
+  title: pokemons
+  version: 1.0.0
+  description: ''
+servers:
+  - url: http://localhost:8081
+paths:
+  /api/pokemons:
+    get:
+      summary: lista pokemons
+      responses:
+        '200':
+          description: lista pokemons
+          headers:
+            Content-Length:
+              deprecated: false
+              schema: {}
+              example: '280'
+            ETag:
+              deprecated: false
+              schema: {}
+              example: W/"118-93CkDkflm+K8aI4gEATb/gP/XdU"
+            Date:
+              deprecated: false
+              schema: {}
+              example: Tue, 05 May 2026 16:29:06 GMT
+            Connection:
+              deprecated: false
+              schema: {}
+              example: keep-alive
+            Keep-Alive:
+              deprecated: false
+              schema: {}
+              example: timeout=5
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    nombre:
+                      type: string
+                    tipo:
+                      type: string
+                    imgurl:
+                      type: string
+                      format: uri
+              example:
+                - id: 1
+                  nombre: pikachu
+                  tipo: electricidad
+                  imgurl: >-
+                    https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png
+                - id: 2
+                  nombre: raichu
+                  tipo: electricidad
+                  imgurl: >-
+                    https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvO6oK1GQOBNwsONpkB8FF6aGPkf1zN5RWsw&s
+    post:
+      summary: nuevo pokemon
+      responses:
+        '201':
+          description: nuevo pokemon
+          headers:
+            ETag:
+              deprecated: false
+              schema: {}
+              example: W/"79-z4P0sgQWny1jw0h8ztuBF299CqM"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  nombre:
+                    type: string
+                  tipo:
+                    type: string
+                  imgurl:
+                    type: string
+                    format: uri
+              example:
+                id: 4
+                nombre: Charmander
+                tipo: Fuego
+                imgurl: >-
+                  https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                nombre:
+                  type: string
+                tipo:
+                  type: string
+                imgurl:
+                  type: string
+                  format: uri
+            example:
+              id: 4
+              nombre: Charmander
+              tipo: Fuego
+              imgurl: https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png
+  /api/pokemons/{pokemonId}:
+    put:
+      summary: editar pokemon
+      responses:
+        '200':
+          description: editar pokemon
+          headers:
+            Content-Length:
+              deprecated: false
+              schema: {}
+              example: '206'
+            ETag:
+              deprecated: false
+              schema: {}
+              example: W/"ce-Q/8DXlB+77W/NeP4QGZef0Z0m+0"
+            Date:
+              deprecated: false
+              schema: {}
+              example: Tue, 05 May 2026 16:29:17 GMT
+            Connection:
+              deprecated: false
+              schema: {}
+              example: keep-alive
+            Keep-Alive:
+              deprecated: false
+              schema: {}
+              example: timeout=5
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                  pokemon:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      nombre:
+                        type: string
+                      tipo:
+                        type: string
+                      imgurl:
+                        type: string
+                        format: uri
+              example:
+                msg: El pokemon con ID 4 ha sido actualizado
+                pokemon:
+                  id: 4
+                  nombre: Bulbasaur
+                  tipo: Planta
+                  imgurl: >-
+                    https://cosplayfu-website.s3.amazonaws.com/_Upload/b/30cm-Bulbasaur-Pokemon-Plush-Toy.jpg
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nombre:
+                  type: string
+                tipo:
+                  type: string
+                imgurl:
+                  type: string
+                  format: uri
+            example:
+              nombre: Bulbasaur
+              tipo: Planta
+              imgurl: >-
+                https://cosplayfu-website.s3.amazonaws.com/_Upload/b/30cm-Bulbasaur-Pokemon-Plush-Toy.jpg
+    parameters:
+      - name: pokemonId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: ''
+    patch:
+      summary: modificar imgUrl
+      responses:
+        '200':
+          description: modificar imgUrl
+          headers:
+            Content-Length:
+              deprecated: false
+              schema: {}
+              example: '155'
+            ETag:
+              deprecated: false
+              schema: {}
+              example: W/"9b-lzbEcCyyalo/SXotrZH2IsgE6QA"
+            Date:
+              deprecated: false
+              schema: {}
+              example: Tue, 05 May 2026 16:29:21 GMT
+            Connection:
+              deprecated: false
+              schema: {}
+              example: keep-alive
+            Keep-Alive:
+              deprecated: false
+              schema: {}
+              example: timeout=5
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  nombre:
+                    type: string
+                  tipo:
+                    type: string
+                  imgurl:
+                    type: string
+                    format: uri
+              example:
+                id: 4
+                nombre: Bulbasaur
+                tipo: Planta
+                imgurl: >-
+                  https://p1.hiclipart.com/preview/905/247/577/bulbasaur-pokemon-bulbasaur-png-clipart-thumbnail.jpg
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                imgurl:
+                  type: string
+                  format: uri
+            example:
+              imgurl: >-
+                https://p1.hiclipart.com/preview/905/247/577/bulbasaur-pokemon-bulbasaur-png-clipart-thumbnail.jpg
+    delete:
+      summary: elimina pokemon
+      responses:
+        '200':
+          description: elimina pokemon
+          headers:
+            Content-Length:
+              deprecated: false
+              schema: {}
+              example: '213'
+            ETag:
+              deprecated: false
+              schema: {}
+              example: W/"d5-IiIjMPHcA1Ejbu1CXGm3zAr1qDw"
+            Date:
+              deprecated: false
+              schema: {}
+              example: Mon, 11 May 2026 07:57:41 GMT
+            Connection:
+              deprecated: false
+              schema: {}
+              example: keep-alive
+            Keep-Alive:
+              deprecated: false
+              schema: {}
+              example: timeout=5
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  msg:
+                    type: string
+                  pokemon:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      nombre:
+                        type: string
+                      tipo:
+                        type: string
+                      imgurl:
+                        type: string
+                        format: uri
+              example:
+                msg: El pokemon con ID 4 ha sido eliminado
+                pokemon:
+                  id: 4
+                  nombre: Bulbasaur
+                  tipo: Planta
+                  imgurl: >-
+                    https://p1.hiclipart.com/preview/905/247/577/bulbasaur-pokemon-bulbasaur-png-clipart-thumbnail.jpg
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                nombre:
+                  type: string
+                tipo:
+                  type: string
+                imgurl:
+                  type: string
+                  format: uri
+            example:
+              id: 3
+              nombre: Charmander
+              tipo: Fuego
+              imgurl: https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png

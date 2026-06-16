@@ -1,0 +1,701 @@
+{
+  "info": {
+    "_postman_id": "603c931a-816a-43cb-89b4-0f75645addaf",
+    "name": "pokemons",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "21083261"
+  },
+  "item": [
+    {
+      "name": "lista pokemons",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"La respuesta es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta es JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Debe regresar un arreglo\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.be.an('array');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El arreglo no está vacío\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Cada pokemon tiene nombre\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response[0]).to.have.property('nombre');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Cada pokemon tiene tipo\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response[0]).to.have.property('tipo');\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/pokemons",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "pokemons"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "lista pokemons",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/api/pokemons",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "pokemons"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "Content-Length",
+              "value": "280"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"118-93CkDkflm+K8aI4gEATb/gP/XdU\""
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 05 May 2026 16:29:06 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "[\n    {\n        \"id\": 1,\n        \"nombre\": \"pikachu\",\n        \"tipo\": \"electricidad\",\n        \"imgurl\": \"https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png\"\n    },\n    {\n        \"id\": 2,\n        \"nombre\": \"raichu\",\n        \"tipo\": \"electricidad\",\n        \"imgurl\": \"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvO6oK1GQOBNwsONpkB8FF6aGPkf1zN5RWsw&s\"\n    }\n]"
+        }
+      ]
+    },
+    {
+      "name": "nuevo pokemon",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code es 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta es JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El tiempo de respuesta es menor a 500ms\", function () {\r",
+              "\r",
+              "    pm.expect(pm.response.responseTime)\r",
+              "        .to.be.below(500);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Content-Type correcto\", function () {\r",
+              "\r",
+              "    pm.expect(\r",
+              "        pm.response.headers.get(\"Content-Type\")\r",
+              "    ).to.include(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"El pokemon tiene ID\", function () {\r",
+              "    pm.expect(response)\r",
+              "        .to.have.property(\"id\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El pokemon tiene nombre\", function () {\r",
+              "    pm.expect(response)\r",
+              "        .to.have.property(\"nombre\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El nombre es Charmander\", function () {\r",
+              "    pm.expect(response.nombre)\r",
+              "        .to.eql(\"Charmander\");\r",
+              "});\r",
+              "\r",
+              "pm.environment.set(\"pokemonId\", response.id);\r",
+              "pm.collectionVariables.set(\"pokemonId\", response.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n        \"id\":4,\r\n        \"nombre\": \"Charmander\",\r\n        \"tipo\": \"Fuego\",\r\n        \"imgurl\": \"https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/pokemons",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "pokemons"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "nuevo pokemon",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"id\":4,\r\n        \"nombre\": \"Charmander\",\r\n        \"tipo\": \"Fuego\",\r\n        \"imgurl\": \"https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/pokemons",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "pokemons"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"79-z4P0sgQWny1jw0h8ztuBF299CqM\""
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"id\": 4,\n    \"nombre\": \"Charmander\",\n    \"tipo\": \"Fuego\",\n    \"imgurl\": \"https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "editar pokemon",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta es JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El mensaje indica actualización\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"msg\");\r",
+              "    pm.expect(response.msg).to.include(\"ha sido actualizado\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta contiene el pokemon actualizado\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"pokemon\");\r",
+              "    pm.expect(response.pokemon).to.have.property(\"id\");\r",
+              "    pm.expect(response.pokemon).to.have.property(\"nombre\");\r",
+              "    pm.expect(response.pokemon).to.have.property(\"tipo\");\r",
+              "    pm.expect(response.pokemon).to.have.property(\"imgurl\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El ID actualizado corresponde al pokemon creado\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    const pokemonId = Number(pm.collectionVariables.get(\"pokemonId\"));\r",
+              "\r",
+              "    pm.expect(response.pokemon.id).to.eql(pokemonId);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El nombre fue actualizado correctamente\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response.pokemon.nombre).to.eql(\"Bulbasaur\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n        \"nombre\": \"Bulbasaur\",\r\n        \"tipo\": \"Planta\",\r\n        \"imgurl\": \"https://cosplayfu-website.s3.amazonaws.com/_Upload/b/30cm-Bulbasaur-Pokemon-Plush-Toy.jpg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/pokemons/{{pokemonId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "pokemons",
+            "{{pokemonId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "editar pokemon",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"nombre\": \"Bulbasaur\",\r\n        \"tipo\": \"Planta\",\r\n        \"imgurl\": \"https://cosplayfu-website.s3.amazonaws.com/_Upload/b/30cm-Bulbasaur-Pokemon-Plush-Toy.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/pokemons/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "pokemons",
+                "4"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "Content-Length",
+              "value": "206"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"ce-Q/8DXlB+77W/NeP4QGZef0Z0m+0\""
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 05 May 2026 16:29:17 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"msg\": \"El pokemon con ID 4 ha sido actualizado\",\n    \"pokemon\": {\n        \"id\": 4,\n        \"nombre\": \"Bulbasaur\",\n        \"tipo\": \"Planta\",\n        \"imgurl\": \"https://cosplayfu-website.s3.amazonaws.com/_Upload/b/30cm-Bulbasaur-Pokemon-Plush-Toy.jpg\"\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "modificar imgUrl",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta es JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta contiene los datos del pokemon\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"id\");\r",
+              "    pm.expect(response).to.have.property(\"nombre\");\r",
+              "    pm.expect(response).to.have.property(\"tipo\");\r",
+              "    pm.expect(response).to.have.property(\"imgurl\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El ID corresponde al pokemon creado\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    const pokemonId = Number(pm.collectionVariables.get(\"pokemonId\"));\r",
+              "\r",
+              "    pm.expect(response.id).to.eql(pokemonId);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La imagen fue modificada correctamente\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response.imgurl).to.include(\"bulbasaur\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n        \"imgurl\": \"https://p1.hiclipart.com/preview/905/247/577/bulbasaur-pokemon-bulbasaur-png-clipart-thumbnail.jpg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/pokemons/{{pokemonId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "pokemons",
+            "{{pokemonId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "modificar imgUrl",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"imgurl\": \"https://p1.hiclipart.com/preview/905/247/577/bulbasaur-pokemon-bulbasaur-png-clipart-thumbnail.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/pokemons/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "pokemons",
+                "4"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "Content-Length",
+              "value": "155"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"9b-lzbEcCyyalo/SXotrZH2IsgE6QA\""
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 05 May 2026 16:29:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"id\": 4,\n    \"nombre\": \"Bulbasaur\",\n    \"tipo\": \"Planta\",\n    \"imgurl\": \"https://p1.hiclipart.com/preview/905/247/577/bulbasaur-pokemon-bulbasaur-png-clipart-thumbnail.jpg\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "elimina pokemon",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta es JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El mensaje indica eliminación\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"msg\");\r",
+              "    pm.expect(response.msg).to.include(\"ha sido eliminado\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"La respuesta contiene el pokemon eliminado\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"pokemon\");\r",
+              "    pm.expect(response.pokemon).to.have.property(\"id\");\r",
+              "    pm.expect(response.pokemon).to.have.property(\"nombre\");\r",
+              "    pm.expect(response.pokemon).to.have.property(\"tipo\");\r",
+              "    pm.expect(response.pokemon).to.have.property(\"imgurl\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"El ID eliminado corresponde al pokemon creado\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "    const pokemonId = Number(pm.collectionVariables.get(\"pokemonId\"));\r",
+              "\r",
+              "    pm.expect(response.pokemon.id).to.eql(pokemonId);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n        \"id\":3,\r\n        \"nombre\": \"Charmander\",\r\n        \"tipo\": \"Fuego\",\r\n        \"imgurl\": \"https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/pokemons/{{pokemonId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8081",
+          "path": [
+            "api",
+            "pokemons",
+            "{{pokemonId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "elimina pokemon",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"id\":3,\r\n        \"nombre\": \"Charmander\",\r\n        \"tipo\": \"Fuego\",\r\n        \"imgurl\": \"https://www.bitgab.com/uploads/1597796080-pikachu-1597796080.png\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/pokemons/{{pokemonId}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "pokemons",
+                "{{pokemonId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            },
+            {
+              "key": "Content-Length",
+              "value": "213"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"d5-IiIjMPHcA1Ejbu1CXGm3zAr1qDw\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 11 May 2026 07:57:41 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"msg\": \"El pokemon con ID 4 ha sido eliminado\",\n    \"pokemon\": {\n        \"id\": 4,\n        \"nombre\": \"Bulbasaur\",\n        \"tipo\": \"Planta\",\n        \"imgurl\": \"https://p1.hiclipart.com/preview/905/247/577/bulbasaur-pokemon-bulbasaur-png-clipart-thumbnail.jpg\"\n    }\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "pokemonId",
+      "value": ""
+    }
+  ]
+}
